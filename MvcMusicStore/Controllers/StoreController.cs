@@ -1,6 +1,8 @@
-﻿using MvcMusicStore.Models;
+using MvcMusicStore.Models;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
+
 
 namespace MvcMusicStore.Controllers
 {
@@ -43,7 +45,7 @@ namespace MvcMusicStore.Controllers
         //
         // GET: /Store/GenreMenu
 
-        [ChildActionOnly]
+        [NonAction]
         public ActionResult GenreMenu()
         {
             var genres = storeDB.Genres.ToList();
