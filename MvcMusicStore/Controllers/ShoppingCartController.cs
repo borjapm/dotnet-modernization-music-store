@@ -1,7 +1,10 @@
-﻿using MvcMusicStore.Models;
+using MvcMusicStore.Models;
 using MvcMusicStore.ViewModels;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using System.Net;
+
+
 
 namespace MvcMusicStore.Controllers
 {
@@ -65,7 +68,7 @@ namespace MvcMusicStore.Controllers
             // Display the confirmation message
             var results = new ShoppingCartRemoveViewModel
             {
-                Message = Server.HtmlEncode(albumName) +
+                Message = WebUtility.HtmlEncode(albumName) +
                     " has been removed from your shopping cart.",
                 CartTotal = cart.GetTotal(),
                 CartCount = cart.GetCount(),
@@ -79,7 +82,6 @@ namespace MvcMusicStore.Controllers
         //
         // GET: /ShoppingCart/CartSummary
 
-        [ChildActionOnly]
         public ActionResult CartSummary()
         {
             var cart = ShoppingCart.GetCart(this.HttpContext);

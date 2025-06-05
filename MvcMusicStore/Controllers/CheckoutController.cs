@@ -1,7 +1,13 @@
-﻿using MvcMusicStore.Models;
+using MvcMusicStore.Models;
 using System;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+
+
+
+
 
 namespace MvcMusicStore.Controllers
 {
@@ -23,11 +29,8 @@ namespace MvcMusicStore.Controllers
         // POST: /Checkout/AddressAndPayment
 
         [HttpPost]
-        public ActionResult AddressAndPayment(FormCollection values)
+        public ActionResult AddressAndPayment([FromForm] Order order, IFormCollection values)
         {
-            var order = new Order();
-            TryUpdateModel(order);
-
             try
             {
                 if (string.Equals(values["PromoCode"], PromoCode,
