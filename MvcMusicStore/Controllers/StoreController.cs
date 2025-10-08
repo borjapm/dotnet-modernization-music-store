@@ -1,6 +1,7 @@
-﻿using MvcMusicStore.Models;
+using MvcMusicStore.Models;
 using System.Linq;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace MvcMusicStore.Controllers
 {
@@ -43,13 +44,8 @@ namespace MvcMusicStore.Controllers
         //
         // GET: /Store/GenreMenu
 
-        [ChildActionOnly]
-        public ActionResult GenreMenu()
-        {
-            var genres = storeDB.Genres.ToList();
-
-            return PartialView(genres);
-        }
+        // GenreMenu action has been converted to a ViewComponent
+        // Use @await Component.InvokeAsync("GenreMenu") in your views to render it
 
     }
 }
