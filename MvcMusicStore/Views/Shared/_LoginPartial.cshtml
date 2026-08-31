@@ -1,0 +1,14 @@
+@inject SignInManager<IdentityUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <li>
+        <a asp-controller="Account" asp-action="LogOff">Log out</a>
+    </li>
+}
+else
+{
+    <li>
+        <a asp-controller="Account" asp-action="LogOn">Logon</a>
+    </li>
+}
