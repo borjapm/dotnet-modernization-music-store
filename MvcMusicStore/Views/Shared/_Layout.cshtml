@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/css/Site.css" />
+    <script src="~/lib/jquery/jquery.min.js"></script>
+</head>
+<body>
+    <div id="header">
+        <h1><a href="/">ASP.NET MVC MUSIC STORE</a></h1>
+
+        <ul id="navlist">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li><a>Welcome @User.Identity.Name</a></li>
+            }
+            <li><a href="~/" id="current">Home</a></li>
+            <li><a asp-controller="Store" asp-action="Index">Store</a></li>
+            <li>@await Component.InvokeAsync("CartSummary")</li>
+            <partial name="_LoginPartial" />
+        </ul>
+    </div>
+
+    @await Component.InvokeAsync("GenreMenu")
+
+    <div id="main">
+        @RenderBody()
+    </div>
+
+    <div id="footer">
+        built with <a href="https://asp.net/core">ASP.NET Core</a>
+    </div>
+
+    @await RenderSectionAsync("scripts", required: false)
+</body>
+</html>

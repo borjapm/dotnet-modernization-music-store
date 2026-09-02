@@ -1,0 +1,16 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <li>
+        <a asp-controller="Account" asp-action="LogOff">Log out</a>
+    </li>
+}
+else
+{
+    <li>
+        <a asp-controller="Account" asp-action="LogOn">Log on</a>
+    </li>
+}
